@@ -53,6 +53,8 @@ UPDATE_PACKAGE "qmodem" "FUjr/QModem" "main"
 
 UPDATE_PACKAGE "luci-app-tailscale" "asvow/luci-app-tailscale" "main"
 UPDATE_PACKAGE "easytier" "EasyTier/luci-app-easytier" "main"
+#文件
+UPDATE_PACKAGE "luci-app-harbor-file" "destan19/luci-app-harbor-file" "main"
 #流量监控插件
 UPDATE_PACKAGE "luci-app-bandix" "timsaya/luci-app-bandix" "main" 
 UPDATE_PACKAGE "bandix" "timsaya/openwrt-bandix" "main"
@@ -102,5 +104,6 @@ UPDATE_VERSION() {
 }
 
 #UPDATE_VERSION "软件包名" "测试版，true，可选，默认为否"
-UPDATE_VERSION "sing-box"
+UPDATE_VERSION "tailscale"
+
 

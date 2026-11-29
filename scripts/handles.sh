@@ -9,7 +9,7 @@ if [ -d *"luci-theme-argon"* ]; then
 	cd ./luci-theme-argon/
 
 	sed -i "/font-weight:/ { /important/! { /\/\*/! s/:.*/: var(--font-weight);/ } }" $(find ./luci-theme-argon -type f -iname "*.css")
-	sed -i "s/primary '.*'/primary '#2babfc'/; s/dark_primary '.*'/dark_primary '#2babfc'/; s/'0.2'/'0.3'/; s/'600'/'normal'/" ./luci-app-argon-config/root/etc/config/argon
+sed -i "s/primary '.*'/primary '#2babfc'/; s/dark_primary '.*'/dark_primary '#2babfc'/; s/'0.2'/'0.3'/; s/'600'/'normal'/" ./luci-app-argon-config/root/etc/config/argon
 
 	cd $PKG_PATH && echo "luci-theme-argon patched!"
 fi
@@ -50,7 +50,25 @@ if [ -f "$DM_FILE" ]; then
 	echo " "
 
 	sed -i 's/fs-ntfs/fs-ntfs3/g' $DM_FILE
-	sed -i '/ntfs-3g-utils /d' $DM_FILE
+sed -i '/ntfs-3g-utils /d' $DM_FILE
 
 	cd $PKG_PATH && echo "diskman has been fixed!"
+fi
+
+#修复luci-app-tailscale文件冲突
+TAILSCALE_FILE=$(find . -maxdepth 2 -type f -name "Makefile" | xargs grep -l "luci-app-tailscale" 2>/dev/null | head -1)
+if [ -z "$TAILSCALE_FILE" ]; then
+	TAILSCALE_FILE="./luci-app-tailscale/Makefile"
+fi
+
+if [ -f "$TAILSCALE_FILE" ]; then
+	echo " "
+
+	# Remove conflicting file installations from luci-app-tailscale
+	sed -i '/INSTALL_CONF.*etc\/config\/tailscale/d' $TAILSCALE_FILE
+	sed -i '/INSTALL_BIN.*etc\/init.d\/tailscale/d' $TAILSCALE_FILE
+	sed -i '/etc\/config\/tailscale/d' $TAILSCALE_FILE
+	sed -i '/etc\/init.d\/tailscale/d' $TAILSCALE_FILE
+
+	cd $PKG_PATH && echo "luci-app-tailscale patched!"
 fi
